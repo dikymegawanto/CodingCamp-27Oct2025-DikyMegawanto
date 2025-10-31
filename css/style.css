@@ -1,0 +1,90 @@
+/* css/style.css — hanya satu berkas CSS sesuai instruksi */
+:root{
+  --bg:#f6f8fa;
+  --card:#ffffff;
+  --accent:#2563eb;
+  --muted:#6b7280;
+  --danger:#ef4444;
+  --glass: rgba(0,0,0,0.04);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--bg),#ffffff);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.container{
+  max-width:840px;
+  margin:32px auto;
+  padding:20px;
+}
+
+h1{margin:0 0 12px;font-size:28px}
+h2{margin:0 0 8px;font-size:16px}
+
+.card{
+  background:var(--card);
+  padding:16px;
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(15,23,42,0.06);
+  margin-bottom:14px;
+}
+
+.row{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom:12px;
+}
+
+.row label{font-size:13px;color:var(--muted)}
+.row input[type="text"], .row input[type="date"], select{
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #e6e9ee;
+  font-size:14px;
+}
+
+.actions{flex-direction:row;align-items:center;gap:10px}
+.actions button{
+  padding:10px 14px;
+  border-radius:10px;
+  border:0;
+  background:var(--accent);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+.actions button:active{transform:translateY(1px)}
+.actions select{margin-left:auto;min-width:150px}
+
+.todo-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.todo-item{
+  display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;border:1px solid var(--glass);
+}
+.todo-item .meta{display:flex;flex-direction:column}
+.todo-item .meta .txt{font-weight:600}
+.todo-item .meta .date{font-size:13px;color:var(--muted)}
+.todo-item .controls{margin-left:auto;display:flex;gap:8px}
+.icon-btn{
+  border:0;background:transparent;padding:6px;border-radius:8px;cursor:pointer;
+}
+.delete{color:var(--danger)}
+.empty{opacity:0.8}
+
+.error{color:var(--danger);margin:0}
+
+.muted{color:var(--muted)}
+.small{font-size:13px;margin-top:8px}
+
+/* Responsive */
+@media (max-width:560px){
+  .actions{flex-direction:column;align-items:stretch}
+  .actions select{margin-left:0;width:100%}
+}
